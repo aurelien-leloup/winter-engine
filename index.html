@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Engine week 1</title>
+<meta name="claude:search" content="A one-week training plan for two people who train together: two machine-based gym sessions (full body and lower body) and two runs (fartlek and long easy run). Each exercise shows sets, reps, rest and a starting weight for each partner, with form cues and a tick to mark it done. Looks like a sports team's training card with a week strip and session tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15171a,#eef0f2);--mute:light-dark(#5b6168,#9aa1a8);--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f3f4f6,#1a1d21);--red:light-dark(#d23a1d,#ff6a4a);--deep:#1b2a3a;--him:light-dark(#1d5fd2,#7fb0ff);--her:light-dark(#c2185b,#ff7fb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--deep);color:#fff}
+header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+header p{margin:8px 0 0;color:#c9d3dd;max-width:60ch}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:24px}
+.day{border-radius:10px;padding:10px 6px;background:#24384d;color:#c9d3dd;text-align:center;font-size:13px;line-height:1.25;border:0;font-family:inherit;cursor:default}
+.day b{display:block;color:#fff;font:800 18px Archivo,sans-serif;margin:4px 0}
+.day.s{background:#fff;color:var(--deep);cursor:pointer;min-height:44px}
+.day.s b{color:var(--deep)}
+.day.s.on{background:var(--red);color:#fff}.day.s.on b{color:#fff}
+.day:focus-visible,.tab:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.who{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#c9d3dd}
+.who span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.who .m::before{background:#7fb0ff}.who .f::before{background:#ff7fb0}
+main h2{font-size:clamp(28px,4.5vw,40px)}
+.meta{color:var(--mute);margin:6px 0 18px}
+.ex{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.ex:last-child{border-bottom:1px solid var(--line)}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;color:var(--mute);font:800 16px Archivo,sans-serif;cursor:pointer}
+.tick[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.ex h3{font-size:19px}
+.ex .sr{color:var(--mute);font-size:15px}
+.w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.w div{background:var(--panel);border-radius:8px;padding:8px 10px;font-size:15px}
+.w small{display:block;font-size:13px;font-weight:600}
+.w .m small{color:var(--him)}.w .f small{color:var(--her)}
+.w strong{font-family:Archivo,sans-serif;font-size:18px}
+details{margin-top:6px;font-size:15px;color:var(--mute)}
+summary{cursor:pointer;min-height:32px;color:var(--ink);font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{border-top:1px solid var(--line);padding:14px 0 14px 52px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:800 16px/36px Archivo,sans-serif;text-align:center}
+.steps b{display:block;font-family:Archivo,sans-serif;font-size:19px}
+.bar{display:flex;height:28px;border-radius:6px;overflow:hidden;margin:4px 0 22px;font-size:13px;color:#fff;font-weight:600}
+.bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.e{background:#6e8aa6}.h{background:var(--red)}.x{background:var(--deep)}
+.note{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:20px;font-size:15px}
+.note b{color:var(--red)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.rules div{border-top:3px solid var(--ink);padding-top:10px}
+.rules h3{font-size:18px;margin-bottom:4px}
+.rules p{margin:0;color:var(--mute);font-size:15px}
+footer{background:var(--panel)}
+#reset{margin-top:14px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Winter Engine · week 1</h1>
+<p>14–20 December. Two gym sessions on the same machines, two runs together. Week zero: learn the machines, find your real weights, leave 2–3 reps in the tank on every set.</p>
+<div class="week" id="week"></div>
+<div class="who"><span class="m">Him · 85 kg, experienced</span><span class="f">Her · 70 kg, new to weights</span></div>
+</div></header>
+
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap rules">
+<div><h3>Start low, adjust</h3><p>Warm-up set at half weight, then the low end of the range. 4+ reps left: go up a pin. 0–1 left or form breaks: go down.</p></div>
+<div><h3>Alternate sets</h3><p>One lifts, the other rests, then swap. On plate-loaded machines, he loads on top of her plates.</p></div>
+<div><h3>Kg are estimates</h3><p>Stacks differ between brands. "Added" means plates on top of the sled. Note the weight you end on: it is next block's start.</p></div>
+<div><h3>Order matters</h3><p>No hard or long run the day after the lower-body session; one rest day between gym days.</p></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0;color:var(--mute);font-size:15px">Ticks are saved on this phone only. Warm-up before both gym sessions: 5 min bike or rower, leg swings, 10 squats, 10 glute bridges.</p>
+<button id="reset" type="button">Clear ticks</button>
+</div></footer>
+
+<script>
+{
+const days=[["Mon","14","gym-a","Gym A"],["Tue","15","run-1","Fartlek"],["Wed","16","","Rest"],["Thu","17","gym-b","Gym B"],["Fri","18","","Rest"],["Sat","19","run-2","Long run"],["Sun","20","","Rest"]];
+const S={
+"gym-a":{t:"Gym A · Full body",m:"Monday 14 · about 60 min",ex:[
+["Leg press","3 × 10 · rest 2 min","100–140 added","30–50 added","Feet shoulder-width mid-plate, knees to about 90°, lower back glued to the pad, no knee lockout."],
+["Chest press machine","3 × 10 · rest 90 s","50–65","15–20","Handles at mid-chest, shoulder blades pulled back into the seat."],
+["Lat pulldown","3 × 10 · rest 90 s","55–70","25–30","Pull to the top of the chest, elbows down and slightly back, lean back no more than a little."],
+["Seated row","3 × 10 · rest 90 s","55–70","20–30","Chest on the pad, squeeze the shoulder blades together, 1 s pause."],
+["Shoulder press machine","2 × 10 · rest 90 s","30–40","7.5–12.5","Seat so handles start at shoulder level; stop just before lockout."],
+["Pallof press (cable)","3 × 10 each side · rest 45 s","10–15","5–7.5","Side-on to the cable at chest height, press straight out, hold 2 s without twisting. Anti-rotation core for contact and running posture."],
+["Plank","3 × 30–45 s · rest 45 s","bodyweight","bodyweight","Elbows under shoulders, squeeze glutes, ribs down."]]},
+"gym-b":{t:"Gym B · Lower body",m:"Thursday 17 · about 65 min · glutes for her, leg strength for him",ex:[
+["Hip thrust (machine or Smith)","4 × 10 · rest 2 min","80–110 added","30–40 added","Pad just under the shoulder blades, chin tucked, shins vertical at the top. Drive through heels, squeeze 1 s, ribs down."],
+["Hack squat (or leg press)","Him 4 × 8 · her 3 × 10 · rest 2–2.5 min","60–80 added","empty → +20","Her: feet higher and wider (glutes). Him: feet mid-plate (quads). Depth as long as the lower back stays on the pad."],
+["Smith split squat","3 × 8 each leg · rest 90 s","bar + 10–20 per side","empty bar or bodyweight","Long stance, back knee straight down, slight forward lean for more glute. All reps one leg, then switch."],
+["Seated leg curl","3 × 10 · rest 90 s","40–55","15–25","Full range, 2 s on the way back. Hamstrings are football's number-one injury spot."],
+["Hip abduction machine","3 × 15 · rest 60 s","50–70","25–40","Lean slightly forward, hold 1 s at the widest point: upper glutes."],
+["Standing calf raise","3 × 12 · rest 60 s","70–100","30–50","Full stretch at the bottom, 1 s at the top, slow down. Calves and Achilles carry every run."],
+["Finisher","2 sets · rest 90 s","Nordic curl × 4","Back extension × 12","Him: kneel, she holds your ankles, lower as slowly as possible, catch with hands. Only 2 × 4 this week. Her: 45° bench, hips above the pad, squeeze glutes up to a straight line, bodyweight."]]},
+"run-1":{t:"Run 1 · Fartlek together",m:"Tuesday 15 · 35–40 min, all by the watch",bar:[["e",10,"10 easy"],["h",18,"6 × (1 strong / 2 easy)"],["e",8,"8 easy"],["x",10,"Him: sprints"]],st:[
+["10 min easy","Together, at conversational pace."],
+["6 × 1 min strong / 2 min easy","Strong is 7–8 out of 10: you can say three or four words. Use a loop or out-and-back; each runs the strong minute at their own effort, the faster one turns back to rejoin on the easy minutes."],
+["8 min easy","Cool down together."],
+["Him: 10 min football block","6 × 20 m sprints from standing, walk back. Then 4 × 10-5-10 shuttles, 90 s rest. She can join the sprints at about 80 % or stretch."]],n:"<b>If 35 min of running is too much for her yet:</b> walk-jog the easy minutes and do 4 repeats instead of 6."},
+"run-2":{t:"Run 2 · Long easy run",m:"Saturday 19 · 40–45 min · her pace leads",bar:[["e",42,"40–45 min easy"],["h",4,""],["x",5,"stretch"]],st:[
+["40–45 min easy","Her conversational pace: full sentences. 30–35 min is fine if that is her limit today; duration builds the base, not speed."],
+["4 × 15 s strides","Smooth build to about 85 % of top speed, walk back."],
+["5 min stretching","Calves, hamstrings, hip flexors."]],n:"<b>Him:</b> this pace should feel easy, which is the point. For more volume, add 10–15 min alone before meeting her, not speed during."}};
+const $=id=>document.getElementById(id);
+let done={};try{done=JSON.parse(localStorage.getItem("we1-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("we1-done",JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s);
+function render(){
+  const k=S[location.hash.slice(1)]?location.hash.slice(1):"gym-a",s=S[k];
+  $("week").innerHTML=days.map(d=>d[2]?`<button type="button" class="day s${d[2]===k?" on":""}" data-k="${d[2]}" aria-pressed="${d[2]===k}">${d[0]}<b>${d[1]}</b>${d[3]}</button>`:`<div class="day">${d[0]}<b>${d[1]}</b>${d[3]}</div>`).join("");
+  let h=`<h2>${s.t}</h2><p class="meta">${s.m}</p>`;
+  if(s.ex){h+=s.ex.map((e,i)=>{const id=k+i,on=!!done[id];return `<div class="ex"><button type="button" class="tick" data-id="${id}" aria-pressed="${on}" aria-label="Mark ${e[0]} done">${on?"✓":i+1}</button><div><h3>${e[0]}</h3><div class="sr">${e[1]}</div><div class="w"><div class="m"><small>Him</small><strong>${e[2]}</strong></div><div class="f"><small>Her</small><strong>${e[3]}</strong></div></div><details><summary>How to</summary>${e[4]}</details></div></div>`}).join("")}
+  else{const tot=s.bar.reduce((a,b)=>a+b[1],0);h+=`<div class="bar">${s.bar.map(b=>`<span class="${b[0]}" style="width:${b[1]/tot*100}%">${b[2]}</span>`).join("")}</div><ol class="steps">${s.st.map(t=>`<li><b>${t[0]}</b>${t[1]}</li>`).join("")}</ol><div class="note">${s.n}</div>`}
+  $("view").innerHTML=h;
+}
+$("week").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)location.hash=b.dataset.k});
+$("view").addEventListener("click",e=>{const b=e.target.closest(".tick");if(!b)return;const id=b.dataset.id;done[id]=!done[id];save();render()});
+$("reset").addEventListener("click",()=>{done={};save();render()});
+window.addEventListener("hashchange",render);
+render();
+}
+</script>
+</body>
+</html>

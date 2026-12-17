@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter Engine week 2 · Christmas</title>
+  <meta name="claude:search" content="Christmas week of a training plan for two people who train together: no gym, two runs (tempo intervals and a long easy run) and an optional 15-minute home circuit, plus a short review of the first week of gym sessions. Same training-card look as week 1, with a week strip, session tabs and done ticks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body data-week="week-2">
+
+  <header class="site-header band">
+    <div class="wrap">
+      <nav class="week-nav" aria-label="Weeks">
+        <a href="index.html">← Week 1</a>
+        <a class="next" href="week-3.html">Week 3 →</a>
+      </nav>
+      <h1>Winter Engine · Christmas</h1>
+      <p>21–27 December. No gym: one shorter, faster run and one long easy run, both together. A 15-minute home circuit if the days allow.</p>
+      <div class="week-strip" id="week-strip"></div>
+      <div class="legend">
+        <span class="him">Him</span>
+        <span class="her">Her</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="band">
+    <div class="wrap session" id="session"></div>
+  </main>
+
+  <section class="band band--panel review" aria-labelledby="review-title">
+    <div class="wrap">
+      <h2 id="review-title">Week 1 review</h2>
+      <p class="session-meta">Gym A on Monday 14, Gym B on Thursday 17. Every set is in the log; the starting weights for after Christmas are set.</p>
+      <div class="review-cols">
+        <div>
+          <h3>What went well</h3>
+          <ul class="review-list review-list--good">
+            <li><b>Both sessions done</b><span>A working weight found on almost every machine. That was the whole job of week zero.</span></li>
+            <li><b>Her start is stronger than planned <i class="tag tag--her">her</i></b><span>Leg press up to 109, hack squat up to 40: well above the guesses, with nothing out of reach.</span></li>
+            <li><b>Good calls mid-set <i class="tag tag--her">her</i></b><span>Stopped the hip thrust at 40 when technique slipped; dropped the leg curl to 16 instead of forcing 21.</span></li>
+            <li><b>Clean progressions <i class="tag tag--him">him</i></b><span>Hip thrust 60 → 80 and hack squat 60 → 80, every set moving up.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>What to change after Christmas</h3>
+          <ul class="review-list review-list--fix">
+            <li><b>Write reps, not only weights</b><span>Note <code>weight × reps</code>, and <code>+</code> when 3 or more reps were left. Without it, nobody can tell if a set was easy or right.</span></li>
+            <li><b>One weight for all working sets</b><span>Most exercises climbed set after set. Now: one warm-up at half, then every working set at the same weight. Go up next session, not next set.</span></li>
+            <li><b>Start low, then add <i class="tag tag--him">him</i></b><span>Row (52 → 50 → 45) and chest press (38 → 36 → 32) started too heavy. Starting at the low end saves a wasted set.</span></li>
+            <li><b>Technique first on the hip thrust <i class="tag tag--her">her</i></b><span>Stay on 30 until every lockout is clean: ribs down, chin tucked, 1 s squeeze. Then 35.</span></li>
+            <li><b>Still to do</b><span>Pallof press, plank, split squat, Nordic curl, back extension: machines were taken. The Nordic curl matters most for football, and it is in this week's home circuit.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer band">
+    <div class="wrap">
+      <p class="footnote">Ticks are saved on this phone only. Gym A is back on Monday 28 December: <a href="week-3.html">see week 3</a>.</p>
+      <button class="reset" id="reset-ticks" type="button">Clear ticks</button>
+    </div>
+  </footer>
+
+</body>
+</html>

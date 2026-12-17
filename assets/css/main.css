@@ -1,0 +1,222 @@
+/* Winter Engine: shared styles for every week page. */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #111315);
+  --ink: light-dark(#15171a, #eef0f2);
+  --mute: light-dark(#5b6168, #9aa1a8);
+  --line: light-dark(#e3e5e8, #2a2e33);
+  --panel: light-dark(#f3f4f6, #1a1d21);
+  --red: light-dark(#d23a1d, #ff6a4a);
+  --green: #2e8b57;
+  --deep: #1b2a3a;
+  --deep-2: #24384d;
+  --on-deep: #c9d3dd;
+  --him: light-dark(#1d5fd2, #7fb0ff);
+  --her: light-dark(#c2185b, #ff7fb0);
+  --easy: #6e8aa6;
+  --font-head: Archivo, Inter, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ---------- Base ---------- */
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-body);
+  overflow-x: clip;
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.05; margin: 0; }
+code { font-size: 0.93em; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* ---------- Layout ---------- */
+
+.band { padding-block: clamp(24px, 4vw, 48px); padding-inline: max(5vw, 16px); }
+.band--flush-top { padding-top: 0; }
+.band--panel { background: var(--panel); }
+.wrap { max-width: 1000px; margin: 0 auto; }
+
+/* ---------- Header ---------- */
+
+.site-header { background: var(--deep); color: #fff; }
+.site-header h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; }
+.site-header p { margin: 8px 0 0; color: var(--on-deep); max-width: 60ch; }
+
+.week-nav { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-size: 14px; }
+.week-nav a { color: var(--on-deep); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+.week-nav a:hover { color: #fff; text-decoration: underline; }
+.week-nav .next { margin-left: auto; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; color: var(--on-deep); }
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.legend .him::before { background: #7fb0ff; }
+.legend .her::before { background: #ff7fb0; }
+
+/* ---------- Week strip ---------- */
+
+.week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 24px; }
+.day {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 6px;
+  background: var(--deep-2);
+  color: var(--on-deep);
+  text-align: center;
+  font: 13px/1.25 var(--font-body);
+}
+.day b { display: block; color: #fff; font: 800 18px var(--font-head); margin: 4px 0; }
+.day--session { background: #fff; color: var(--deep); cursor: pointer; min-height: 44px; }
+.day--session b { color: var(--deep); }
+.day--optional { background: var(--on-deep); }
+.day--session[aria-pressed="true"] { background: var(--red); color: #fff; }
+.day--session[aria-pressed="true"] b { color: #fff; }
+
+/* ---------- Session view ---------- */
+
+.session h2 { font-size: clamp(28px, 4.5vw, 40px); }
+.session-meta { color: var(--mute); margin: 6px 0 18px; }
+
+/* Exercise rows (gym sessions) */
+.exercise {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.exercise:last-child { border-bottom: 1px solid var(--line); }
+.exercise h3 { font-size: 19px; }
+.exercise-sets { color: var(--mute); font-size: 15px; }
+
+.badge-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font: 600 12px var(--font-body);
+  vertical-align: 3px;
+}
+
+.loads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.load { background: var(--panel); border-radius: 8px; padding: 8px 10px; font-size: 15px; }
+.load small { display: block; font-size: 13px; font-weight: 600; }
+.load--him small { color: var(--him); }
+.load--her small { color: var(--her); }
+.load strong { font-family: var(--font-head); font-size: 18px; }
+
+.cue { margin-top: 6px; font-size: 15px; color: var(--mute); }
+.cue summary { cursor: pointer; min-height: 32px; color: var(--ink); font-weight: 600; }
+
+/* Done tick */
+.tick {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: none;
+  color: var(--mute);
+  font: 800 16px var(--font-head);
+  cursor: pointer;
+}
+.tick[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+
+.run-done { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 16px; color: var(--mute); }
+
+/* Run timeline */
+.timeline {
+  display: flex;
+  gap: 1px;
+  height: 28px;
+  margin: 4px 0 22px;
+  border-radius: 6px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.timeline span { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.timeline .easy { background: var(--easy); }
+.timeline .hard { background: var(--red); }
+.timeline .extra { background: var(--deep); }
+
+/* Run steps */
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+.steps li { position: relative; padding: 14px 0 14px 52px; border-top: 1px solid var(--line); }
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font: 800 16px/36px var(--font-head);
+  text-align: center;
+}
+.steps b { display: block; font-family: var(--font-head); font-size: 19px; }
+
+.note { margin-top: 20px; padding: 14px 16px; border-radius: 10px; background: var(--panel); font-size: 15px; }
+.note b { color: var(--red); }
+
+/* ---------- Rule cards ---------- */
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.rules > div { border-top: 3px solid var(--ink); padding-top: 10px; }
+.rules h3 { font-size: 18px; margin-bottom: 4px; }
+.rules p { margin: 0; color: var(--mute); font-size: 15px; }
+
+/* ---------- Review (week 2) ---------- */
+
+.review h2 { font-size: clamp(28px, 4.5vw, 40px); }
+.review .session-meta { margin-bottom: 24px; }
+.review-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+.review-cols h3 { font-size: 20px; margin-bottom: 10px; }
+.review-list { list-style: none; padding: 0; margin: 0; }
+.review-list li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.review-list b { display: block; font-size: 16px; }
+.review-list span { color: var(--mute); }
+.review-list--good b::before { content: "✓ "; color: var(--green); }
+.review-list--fix b::before { content: "→ "; color: var(--red); }
+
+.tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; color: #fff; font-size: 12px; font-weight: 600; font-style: normal; vertical-align: 2px; }
+.tag--him { background: var(--him); }
+.tag--her { background: var(--her); }
+
+/* ---------- Footer ---------- */
+
+.site-footer { background: var(--panel); }
+.band--panel + .site-footer { background: var(--bg); }
+.footnote { margin: 0; color: var(--mute); font-size: 15px; }
+.footnote a { color: inherit; }
+.reset {
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
